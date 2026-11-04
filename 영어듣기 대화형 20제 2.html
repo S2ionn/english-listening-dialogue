@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영어 듣기 대화형 20제 2</title>
+<style>
+@font-face{font-family:"Hyemin";font-weight:400;src:local("IM_Hyemin Regular"),local("IM_Hyemin-Regular"),url("fonts/IM_Hyemin-Regular.ttf") format("truetype");}
+@font-face{font-family:"Hyemin";font-weight:700;src:local("IM_Hyemin Bold"),local("IM_Hyemin-Bold"),url("fonts/IM_Hyemin-Bold.ttf") format("truetype");}
+:root{
+  --paper:#fbfaf5; --ink:#1f1e1b; --sub:#6d6a62; --line:#cfcac0; --red:#c23a22; --mark:#fff0a8; --wash:#f1eee5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#d9d6ce;font-family:"Hyemin",sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:38px 56px 50px;display:none;flex-direction:column}
+.slide.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:22px;font-size:20px}
+.top b{font-size:30px;margin-right:14px}
+.top .src{color:var(--sub);font-size:18px}
+.prompt{font-size:30px;line-height:1.45;font-weight:700}
+.prompt .pt{font-size:20px;color:var(--red);margin-left:8px;font-weight:400}
+.choices{list-style:none;margin-top:22px;font-size:27px;line-height:1.75}
+.choices.en{font-size:25px}
+.slot{font-size:25px;margin-top:20px;color:var(--sub)}
+.slot span{display:inline-block;width:520px;border-bottom:1.5px solid var(--ink);margin-left:6px}
+table.tb{border-collapse:collapse;margin-top:14px;font-size:23px;text-align:center}
+table.tb caption{font-size:22px;font-weight:700;padding-bottom:6px}
+table.tb th,table.tb td{border:1px solid var(--ink);padding:5px 20px}
+table.tb th{background:var(--wash);font-weight:700}
+table.tb tr.out td{color:#b9b4a9;text-decoration:line-through}
+table.tb tr.ok td{background:#fde6df;font-weight:700}
+
+.player{display:flex;align-items:center;gap:12px;font-size:17px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.player button{font:inherit;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:5px 14px;cursor:pointer}
+.player .play{min-width:96px;font-weight:700}
+.player .bar{flex:1;height:6px;background:var(--line);cursor:pointer;position:relative}
+.player .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
+.player .tm{color:var(--sub);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.player .sp button{border:none;padding:4px 7px;color:var(--sub)}
+.player .sp button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:700}
+
+/* 해설 */
+.ex{display:flex;gap:34px;flex:1;min-height:0}
+.scr{flex:1.75;min-width:0;display:flex;flex-direction:column}
+.scr .lines{flex:1;min-height:0;overflow:hidden;font-size:24px;line-height:1.5}
+.ln{display:flex;gap:12px;padding:2px 6px;cursor:pointer}
+.ln .s{width:20px;flex:none;color:var(--sub);font-weight:700}
+.ln u{text-decoration:none;border-bottom:2px solid var(--red)}
+.ln.ans{color:var(--red);font-weight:700}
+.ln.now{background:var(--mark)}
+.sfx{color:var(--sub);font-size:.9em;padding:0 6px 4px 38px}
+.side{flex:1;min-width:0;border-left:1px solid var(--line);padding-left:30px;display:flex;flex-direction:column}
+.ansline{font-size:26px;font-weight:700;margin-bottom:6px}
+.ansline em{font-style:normal;color:var(--red);font-size:34px;margin-left:6px}
+.anstext{font-size:19px;color:var(--sub);margin-bottom:16px;line-height:1.4}
+.side p{font-size:22px;line-height:1.7;flex:1;min-height:0;overflow:hidden}
+.side .player{margin-top:auto}
+
+.ln .t{flex:1;min-width:0}
+.ln .k{display:none}
+.kotg{font:inherit;font-size:17px;align-self:flex-start;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:5px 14px;cursor:pointer;margin-top:14px}
+.ko-on .kotg{background:var(--ink);color:var(--paper)}
+.ko-on .ln .t{display:grid;grid-template-columns:1.1fr 1fr;column-gap:22px}
+.ko-on .ln .k{display:block;color:#4b4840;font-weight:400;border-left:1px solid var(--line);padding-left:14px}
+.ko-on .ln.ans .k{color:var(--red)}
+.ko-on .scr{flex:1}
+.ko-on .side{flex:0 0 300px}
+.ko-on .side .player{flex-wrap:wrap;row-gap:8px}
+.ko-on .side .player .bar{flex:1 0 100%;order:-1}
+.ko-on .scr .lines{line-height:1.36}
+.ko-on .ln{padding:1px 6px}
+.side .tb th,.side .tb td{padding:3px 4px}
+.ko-on .side p,.ko-on .side .tb{display:none}
+/* 막힌다면 */
+.stk{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.stk h3{font-size:25px;margin-bottom:12px}
+.spot{display:grid;grid-template-columns:auto 1fr;column-gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spot:first-of-type{border-top:1px solid var(--line)}
+.spot .n{font-size:22px;font-weight:700;color:var(--red);padding-top:2px}
+.spot q{display:block;font-size:24px;font-weight:700;quotes:none;margin-bottom:6px}
+.spot q button{font:inherit;font-size:15px;font-weight:400;margin-left:10px;border:1px solid var(--sub);background:none;color:var(--sub);padding:1px 8px;cursor:pointer;vertical-align:middle}
+.spot q button.on{border-color:var(--red);color:var(--red)}
+.spot p{font-size:22px;line-height:1.6}
+.fix{margin-top:22px}
+.fix p{font-size:23px;line-height:1.7;border-left:4px solid var(--ink);padding-left:16px}
+
+.voc{margin-top:20px}
+.voc h3{font-size:23px;margin-bottom:8px}
+.voc>div{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px;border-top:1px solid var(--line)}
+.voc span{display:flex;gap:10px;align-items:baseline;font-size:19px;padding:5px 0;border-bottom:1px solid var(--line)}
+.voc span b{font-weight:700}
+.voc i{font-style:normal;color:var(--sub)}
+/* 표지, 정답표 */
+.cover h1{font-size:54px;margin-top:40px;letter-spacing:-1px}
+.cover .from{font-size:22px;color:var(--sub);margin:14px 0 30px;line-height:1.6}
+.list{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,auto);grid-auto-flow:column;column-gap:50px;font-size:19px}
+.list div{display:grid;grid-template-columns:52px 1fr 130px;padding:5px 0;border-bottom:1px solid var(--line)}
+.list div span:first-child{font-weight:700}
+.list div span:last-child{color:var(--sub);text-align:right}
+.key{display:grid;grid-template-columns:repeat(10,1fr);border-top:2px solid var(--ink);margin-top:10px}
+.key div{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:14px 0;text-align:center;font-size:22px}
+.key div:nth-child(10n){border-right:none}
+.key div b{display:block;font-size:17px;color:var(--sub);font-weight:400;margin-bottom:4px}
+
+#nav{position:absolute;right:30px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);z-index:5}
+#nav button{font:inherit;background:none;border:none;color:var(--sub);cursor:pointer;font-size:20px;padding:0 6px}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:none}
+  #stage{position:static;transform:none!important}
+  .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always}
+  #nav,.player,.spot q button{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="stage"><div id="nav"><button id="prev" aria-label="이전">‹</button><span id="cnt"></span><button id="next" aria-label="다음">›</button></div></div>
+<script src="data2.js"></script>
+<script>
+const TYPE={"02":"의견","05":"할 일","06":"금액","07":"이유","08":"언급되지 않은 것","10":"도표","11":"짧은 대화 응답","12":"짧은 대화 응답","13":"긴 대화 응답","14":"긴 대화 응답"};
+const N="①②③④⑤";
+const stage=document.getElementById('stage');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const mk=(s)=>esc(s).replace(/\[\[(.+?)\]\]/g,'<u>$1</u>');
+const plain=s=>s.replace(/\[\[|\]\]/g,'');
+const roundName=q=>q.rn;
+
+function head(i,q,label){
+  return `<div class="top"><div><b>${i+1}번</b>${label}</div><div class="src">${roundName(q)} ${q.src} ${q.no}번</div></div>`;
+}
+function player(i,mode){
+  return `<div class="player" data-q="${i}" data-mode="${mode}">
+    <button class="play">재생</button><div class="bar"><i></i></div><span class="tm">0:00</span>
+    <span class="sp"><button data-r="0.8">0.8</button><button data-r="1" class="on">1.0</button><button data-r="1.2">1.2</button></span></div>`;
+}
+function tableHTML(t,q,solved){
+  const ok=solved?q.ans-1:-1;
+  return `<table class="tb"><caption>${t.title}</caption><tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr>${t.rows.map((r,k)=>`<tr class="${k===ok?'ok':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+}
+
+const slides=[];
+// 표지
+slides.push(`<section class="slide cover">
+  <h1>영어 듣기 대화형 문제 20 (2)</h1>
+  <div class="from">2026 마더텅 수능기출문제집 영어 듣기<br>03회 2025학년도 9월 모의평가, 04회 2024년 10월 학력평가, 05회 2025학년도 대학수학능력시험<br>04회, 05회 11~14번의 영어 선택지는 PDF에 문제지가 없어 해설편 해석을 보고 다시 옮긴 것이다. 실제 시험지 표현과 다를 수 있다.</div>
+  <div class="list">${Q.map((q,i)=>`<div><span>${i+1}번</span><span>${roundName(q)} ${q.no}번</span><span>${TYPE[q.no]}</span></div>`).join('')}</div>
+</section>`);
+
+Q.forEach((q,i)=>{
+  const en=/^[A-Z]/.test(q.choices?q.choices[0]:'');
+  // 문제
+  let body=`<div class="prompt">${q.prompt}${q.three?'<span class="pt">3점</span>':''}</div>`;
+  if(q.table) body+=tableHTML(q.table,q,false);
+  else{
+    if(q.speaker) body+=`<div class="slot">${q.speaker}:<span>&nbsp;</span></div>`;
+    body+=`<ol class="choices ${en?'en':''}">${q.choices.map((c,k)=>`<li>${N[k]} ${esc(c)}</li>`).join('')}</ol>`;
+  }
+  slides.push(`<section class="slide">${head(i,q,TYPE[q.no])}${body}${player(i,'q')}</section>`);
+
+  // 해설
+  const ansTxt=q.table?`Model ${q.table.rows[q.ans-1][1]}`:esc(q.choices[q.ans-1]);
+  const lines=q.script.map(([s,t],k)=>{
+    const a=t.startsWith('(');
+    return `<div class="ln ${a?'ans':''}" data-k="${k}"><span class="s">${s}</span><span class="t"><span>${mk(t)}</span><span class="k">${esc(q.ko[k])}</span></span></div>`;
+  }).join('');
+  slides.push(`<section class="slide">${head(i,q,'해설')}
+    <div class="ex">
+      <div class="scr"><div class="lines fit">${q.sfx?`<div class="sfx">${q.sfx}</div>`:''}${lines}</div></div>
+      <div class="side">
+        <div class="ansline">정답<em>${N[q.ans-1]}</em></div>
+        <div class="anstext">${ansTxt}</div>
+        ${q.table?tableHTML(q.table,q,true).replace('class="tb"','class="tb" style="font-size:14px;margin:0 0 14px;width:100%"'):''}
+        <p class="fit">${esc(q.exp)}</p>
+        <button class="kotg">해석 보기</button>
+        ${player(i,'x')}
+      </div>
+    </div></section>`);
+
+  // 막힌다면
+  const spots=q.stuck.map((s,k)=>{
+    const ln=Array.isArray(s.line)?s.line:[s.line,s.line];
+    return `<div class="spot"><span class="n">${k+1}</span><div><q>${esc(s.where)}<button class="seg" data-q="${i}" data-a="${ln[0]}" data-b="${ln[1]}">구간 듣기</button></q><p>${esc(s.why)}</p></div></div>`;
+  }).join('');
+  slides.push(`<section class="slide">${head(i,q,'막힌다면 어디서?')}
+    <div class="stk fit2">${spots}<div class="fix"><h3>해결방안</h3><p>${esc(q.fix)}</p></div><div class="voc"><h3>어려운 단어</h3><div>${q.voc.map(([e,k])=>`<span><b>${esc(e)}</b><i>${esc(k)}</i></span>`).join('')}</div></div></div></section>`);
+});
+
+// 정답표
+slides.push(`<section class="slide"><div class="top"><div><b>정답</b></div><div class="src">2026 마더텅 수능기출문제집 영어 듣기</div></div>
+  <div class="key">${Q.map((q,i)=>`<div><b>${i+1}번</b>${N[q.ans-1]}</div>`).join('')}</div>
+</section>`);
+
+stage.insertAdjacentHTML('beforeend',slides.join(''));
+const els=[...stage.querySelectorAll('.slide')];
+
+// 크기 맞춤
+function scale(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',scale);scale();
+function fit(sl){
+  sl.querySelectorAll('.fit').forEach(el=>{
+    el.style.fontSize='';let f=parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollHeight>el.clientHeight+1&&f>13){f-=.5;el.style.fontSize=f+'px'}
+  });
+  sl.querySelectorAll('.fit2').forEach(el=>{
+    let z=1;while(el.scrollHeight>el.clientHeight+1&&z>.7){z-=.03;el.style.zoom=z}
+  });
+}
+
+// 오디오
+const audios={};
+const A=i=>audios[i]||(audios[i]=new Audio(Q[i].audio));
+let cur=null; // {i,mode,stop,player}
+const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function stopAll(){Object.values(audios).forEach(a=>a.pause());document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'));cur=null;refresh()}
+function endOf(i,mode){const q=Q[i],L=q.script.length;return mode==='q'&&q.script[L-1][1].startsWith('(')?q.times[L-1][0]-0.2:Infinity}
+function startPlay(i,mode,from,to,pl){
+  Object.values(audios).forEach(a=>{if(a!==A(i))a.pause()});
+  const a=A(i);
+  if(from!=null)a.currentTime=from;
+  else if(a.currentTime>=Math.min(endOf(i,mode),a.duration||1e9)-0.05)a.currentTime=0;
+  cur={i,mode,stop:to??endOf(i,mode),pl};
+  const r=pl?.querySelector('.sp .on');a.playbackRate=r?+r.dataset.r:1;
+  a.play();
+}
+function refresh(){
+  document.querySelectorAll('.slide.on .player').forEach(p=>{
+    const i=+p.dataset.q,a=audios[i],mode=p.dataset.mode;
+    const total=Math.min(endOf(i,mode),Q[i].times.at(-1)[1]+0.5);
+    const t=a?Math.min(a.currentTime,total):0;
+    p.querySelector('.bar i').style.width=(t/total*100)+'%';
+    p.querySelector('.tm').textContent=`${fmt(t)} / ${fmt(total)}`;
+    p.querySelector('.play').textContent=(a&&!a.paused&&cur&&cur.pl===p)?'일시정지':'재생';
+  });
+  document.querySelectorAll('.slide.on .ln').forEach(l=>l.classList.remove('now'));
+  if(cur){const a=A(cur.i),t=a.currentTime;
+    const k=Q[cur.i].times.findIndex(([s,e])=>t>=s-0.05&&t<e+0.3);
+    if(k>=0&&!a.paused){const el=document.querySelector(`.slide.on .ln[data-k="${k}"]`);el&&el.classList.add('now')}}
+}
+setInterval(()=>{
+  if(cur){const a=A(cur.i);if(!a.paused&&a.currentTime>=cur.stop){a.pause();document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'))}}
+  refresh();
+},100);
+
+stage.addEventListener('click',e=>{
+  if(e.target.closest('.kotg')){const on=document.body.classList.toggle('ko-on');document.querySelectorAll('.kotg').forEach(b=>b.textContent=on?'해석 숨기기':'해석 보기');fit(els[idx]);return}
+  const b=e.target.closest('button');const p=e.target.closest('.player');
+  if(b&&b.classList.contains('play')){
+    const i=+p.dataset.q,a=A(i);
+    if(!a.paused&&cur&&cur.pl===p){a.pause()}else startPlay(i,p.dataset.mode,null,null,p);
+    return;
+  }
+  if(b&&b.dataset.r){p.querySelectorAll('.sp button').forEach(x=>x.classList.toggle('on',x===b));const a=audios[+p.dataset.q];if(a)a.playbackRate=+b.dataset.r;return}
+  if(b&&b.classList.contains('seg')){
+    const i=+b.dataset.q,t=Q[i].times;
+    if(b.classList.contains('on')){stopAll();return}
+    stopAll();b.classList.add('on');startPlay(i,'x',Math.max(0,t[+b.dataset.a][0]-0.1),t[+b.dataset.b][1]+0.15,null);return;
+  }
+  if(e.target.closest('.bar')){
+    const bar=e.target.closest('.bar'),i=+p.dataset.q,mode=p.dataset.mode;
+    const total=Math.min(endOf(i,mode),Q[i].times.at(-1)[1]+0.5);
+    const r=(e.clientX-bar.getBoundingClientRect().left)/bar.getBoundingClientRect().width;
+    startPlay(i,mode,r*total,null,p);return;
+  }
+  const ln=e.target.closest('.ln');
+  if(ln){const sl=ln.closest('.slide');const pl=sl.querySelector('.player');const i=+pl.dataset.q;startPlay(i,'x',Math.max(0,Q[i].times[+ln.dataset.k][0]-0.1),null,pl)}
+});
+
+// 넘기기
+let idx=Math.min(Math.max(0,parseInt(location.hash.slice(1))-1||0),els.length-1);
+function go(n){
+  if(n<0||n>=els.length)return;
+  stopAll();els[idx].classList.remove('on');idx=n;els[idx].classList.add('on');
+  fit(els[idx]);
+  document.getElementById('cnt').textContent=`${idx+1} / ${els.length}`;
+  history.replaceState(null,'','#'+(idx+1));refresh();
+}
+document.getElementById('prev').onclick=()=>go(idx-1);
+document.getElementById('next').onclick=()=>go(idx+1);
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(idx+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(idx-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(els.length-1);
+});
+document.fonts.ready.then(()=>{els[idx].classList.add('on');go(idx)});
+els[idx].classList.add('on');
+window.slideDeck={els,go};
+</script>
+</body>
+</html>

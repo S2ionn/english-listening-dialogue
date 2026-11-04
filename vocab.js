@@ -1,0 +1,22 @@
+const VOC=[
+[["book enthusiast","책을 아주 좋아하는 사람"],["on average","평균적으로"],["from time to time","가끔"],["reading journal","독서 일기"],["keep track of","~을 기록해 두다"],["impressive phrase","인상적인 구절"],["recall","떠올리다"],["give it a try","한번 해 보다"]],
+[["selection process","선발 과정"],["student ambassador","학생 홍보대사"],["thorough","철저한"],["represent","대표하다"],["read through","꼼꼼히 읽다"],["application","지원서"],["candidate","후보"],["criteria","기준(criterion의 복수)"],["student council","학생회"],["broadcasting club","방송부"]],
+[["subscribe to","~을 구독하다"],["plan","요금제"],["device","기기"],["at a time","한 번에"],["up to","최대 ~까지"],["special deal","특가 상품"],["subscription","구독"],["at once","한꺼번에"]],
+[["exhausted","몹시 지친"],["jam-packed","꽉 찬"],["break down","고장 나다"],["have it fixed","그것을 수리받다"],["fitness center","헬스장"],["nightmare","악몽, 골칫거리"],["parking lot","주차장"],["employee","직원"],["annoying","짜증 나는"]],
+[["suggestion","제안"],["as long as","~하기만 하면"],["first language","모국어"],["international student","유학생"],["available","시간이 되는"],["book review","독후감"],["native speaker","원어민"]],
+[["wireless","무선의"],["budget","예산"],["not more than","~을 넘지 않는"],["anything but","~만 빼고 무엇이든"],["prefer A to B","B보다 A를 더 좋아하다"],["battery life","배터리 수명"],["be down to","~만 남다"],["visual effect","시각 효과"]],
+[["reissue","재발급하다"],["student services office","학생 지원처"],["on the spot","그 자리에서, 즉석에서"],["Lost and Found","분실물 보관소"],["credit card","신용카드"]],
+[["take a break","쉬다"],["take a rest","쉬다"],["pull over","차를 길가에 세우다"],["rest area","휴게소"],["take over","넘겨받다"],["speed limit","제한 속도"]],
+[["reserve","예약하다"],["upcoming","다가오는"],["increase","늘리다"],["afford","(비용을) 감당하다"],["lower the price","값을 낮추다"],["loyal customer","단골손님"],["handle","처리하다"],["bill","청구서"]],
+[["sweetheart","얘야(애칭)"],["hands-on experience","직접 해 보는 경험"],["challenging","힘든, 어려운"],["ingredient","재료"],["step by step","차근차근"],["turn out","(결과가) ~이 되다"],["talent","재능"],["I wish we had ~","~이 있으면 좋을 텐데"]],
+[["these days","요즘"],["follow","(소셜 미디어에서) 팔로우하다"],["deeply","깊이"],["not a fan of","~을 좋아하지 않는"],["post","(글을) 올리다"],["be interested in","~에 관심이 있다"]],
+[["just around the corner","코앞에 다가온"],["go over","점검하다"],["preparation","준비 사항"],["confirmation","확인"],["be expected to","~할 것으로 예상되다"],["handout","유인물"],["make copies of","~을 복사하다"],["serve","(음식을) 내다"],["remind","상기시키다"],["take care of","처리하다"]],
+[["filming site","촬영지"],["admission ticket","입장권"],["per adult","성인 1인당"],["provide A with B","A에게 B를 제공하다"],["as well","또한"],["discount off the total","총액에서 할인"],["weekday","평일"]],
+[["participate","참가하다"],["attend","참석하다"],["prepare","준비하다"],["have a problem -ing","~하는 데 어려움이 있다"],["vacation plans","휴가 계획"],["the simple truth is that","사실은 ~이다"],["congratulations","축하"]],
+[["theme","주제"],["adventurer","모험가"],["be held","열리다"],["make it","시간에 맞춰 가다"],["remodel","개조하다"],["sign up","신청하다"],["terrific","아주 좋은"]],
+[["pencil holder","연필꽂이"],["nephew","조카(남자)"],["narrow down","(범위를) 좁히다"],["material","재료"],["recommend","추천하다"],["knock over","넘어뜨리다"],["convenient","편리한"],["go with","~으로 정하다"]],
+[["be about to","막 ~하려고 하다"],["booking","예약"],["conference","회의, 학회"],["cancel","취소하다"],["completely","완전히"],["What a relief!","정말 다행이다!"],["reservation","예약"]],
+[["How long does it take ~?","~하는 데 얼마나 걸리니?"],["by car","차로"],["traffic","교통(량)"],["horrible","끔찍한"],["work for","~에게 맞다"],["Good point.","좋은 지적이야."],["train schedule","기차 시간표"]],
+[["mathematician","수학자"],["special guest","특별 손님"],["inspire","영감을 주다"],["make sense","일리가 있다"],["contact","연락하다"],["workshop","연수, 워크숍"],["I wonder if ~","~인지 궁금하다"],["available","시간이 되는"]],
+[["eye drops","안약"],["have ~ in mind","~을 생각해 두다"],["depend on","~에 달려 있다"],["symptom","증상"],["relieve","완화하다"],["go away","없어지다"],["prescription","처방전"],["pharmacy","약국"]]
+];
