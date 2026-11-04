@@ -38,6 +38,8 @@ table.tb tr.ok td{background:#fde6df;font-weight:700}
 .player .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
 .player .tm{color:var(--sub);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
 .player .sp button{border:none;padding:4px 7px;color:var(--sub)}
+#soundOn{display:none;position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:20;font:700 18px "Hyemin",sans-serif;background:#1d2433;color:#fff;border:0;border-radius:10px;padding:12px 26px;cursor:pointer}
+#soundOn.show{display:block}
 .player .play.need{border-color:var(--red);color:var(--red)}
 .player .sp button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:700}
 
@@ -224,6 +226,7 @@ function fit(sl){
 
 // 오디오: 요소 하나를 같이 씀 (아이폰은 한 번 눌러서 허락된 요소만 나중에 스스로 재생할 수 있음)
 const AU=new Audio();AU.preload='auto';AU.setAttribute('playsinline','');
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   // 아이폰 무음 스위치가 켜져 있어도 소리 나게
 let auQ=-1,auTok=0,unlocked=false;
 let playing=null; // {i,mode,stop,pl}
 function useQ(i){if(auQ!==i){AU.src=Q[i].audio;auQ=i}}
@@ -235,10 +238,10 @@ function unlock(){
   const p=AU.play();
   if(p)p.then(()=>{if(auTok===tok){AU.pause();setTime(0)}AU.muted=false}).catch(()=>{AU.muted=false;unlocked=false});
 }
-['pointerdown','touchend','keydown'].forEach(t=>addEventListener(t,unlock,true));
+['touchend','click','keydown'].forEach(t=>addEventListener(t,unlock,true));
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 const share=d=>{try{window.Board&&Board.connected&&Board.appSend(d)}catch(e){}};
-function stopAll(){AU.pause();document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'));playing=null;refresh()}
+function stopAll(){AU.pause();pend=null;soundBtn.classList.remove('show');document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'));playing=null;refresh()}
 function endOf(i,mode){const q=Q[i],L=q.script.length;return mode==='q'&&q.script[L-1][1].startsWith('(')?q.times[L-1][0]-0.2:Infinity}
 function rateOf(pl){const r=pl&&pl.querySelector('.sp .on');return r?+r.dataset.r:1}
 function startPlay(i,mode,from,to,pl,remote,rate){
@@ -250,10 +253,18 @@ function startPlay(i,mode,from,to,pl,remote,rate){
   AU.playbackRate=rate||rateOf(pl);
   document.querySelectorAll('.play.need').forEach(b=>b.classList.remove('need'));
   const p=AU.play();
-  if(p)p.catch(()=>{if(remote&&pl)pl.querySelector('.play').classList.add('need')});
+  if(remote)pend=null;
+  if(p)p.catch(()=>{if(!remote)return;if(pl)pl.querySelector('.play').classList.add('need');
+    pend={i,mode,from:st,to:to??null,rate:AU.playbackRate,t0:performance.now()};soundBtn.classList.add('show')});
   if(!remote)share({a:'play',i,mode,from:st,to:to??null,rate:AU.playbackRate});
 }
-function pausePlay(remote){AU.pause();if(!remote)share({a:'pause'})}
+let pend=null;
+const soundBtn=document.createElement('button');soundBtn.id='soundOn';soundBtn.textContent='소리 켜기';document.body.appendChild(soundBtn);
+soundBtn.onclick=()=>{const d=pend;pend=null;soundBtn.classList.remove('show');if(!d)return;
+  const from=d.from+(performance.now()-d.t0)/1000*(d.rate||1);
+  if(d.to!=null&&from>=d.to)return;
+  const pl=document.querySelector(`.slide.on .player[data-q="${d.i}"]`);startPlay(d.i,d.mode,from,d.to,pl,true,d.rate)};
+function pausePlay(remote){pend=null;soundBtn.classList.remove('show');AU.pause();if(!remote)share({a:'pause'})}
 addEventListener('boardapp',e=>{
   const d=e.detail||{};
   if(d.a==='play'){
