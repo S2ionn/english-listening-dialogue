@@ -12,8 +12,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#d9d6ce;font-family:"Hyemin",sans-serif;color:var(--ink);overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:var(--paper)}
-.slide{position:absolute;inset:0;padding:38px 56px 50px;display:none;flex-direction:column}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:var(--paper)}
+.slide{position:absolute;inset:0;padding:38px 56px 64px;display:none;flex-direction:column}
 .slide.on{display:flex}
 .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:22px;font-size:20px}
 .top b{font-size:30px;margin-right:14px}
@@ -34,8 +34,8 @@ table.tb tr.ok td{background:#fde6df;font-weight:700}
 .player{display:flex;align-items:center;gap:12px;font-size:17px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .player button{font:inherit;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:5px 14px;cursor:pointer}
 .player .play{min-width:96px;font-weight:700}
-.player .bar{flex:1;height:6px;background:var(--line);cursor:pointer;position:relative}
-.player .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
+.player .prog{flex:1;height:6px;background:var(--line);cursor:pointer;position:relative}
+.player .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
 .player .tm{color:var(--sub);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
 .player .sp button{border:none;padding:4px 7px;color:var(--sub)}
 .player .sp button.on{color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:700}
@@ -60,18 +60,22 @@ table.tb tr.ok td{background:#fde6df;font-weight:700}
 .ln .t{flex:1;min-width:0}
 .ln .k{display:none}
 .kotg{font:inherit;font-size:17px;align-self:flex-start;background:none;border:1.5px solid var(--ink);color:var(--ink);padding:5px 14px;cursor:pointer;margin-top:14px}
-.ko-on .kotg{background:var(--ink);color:var(--paper)}
-.ko-on .ln .t{display:grid;grid-template-columns:1.1fr 1fr;column-gap:22px}
-.ko-on .ln .k{display:block;color:#4b4840;font-weight:400;border-left:1px solid var(--line);padding-left:14px}
-.ko-on .ln.ans .k{color:var(--red)}
-.ko-on .scr{flex:1}
-.ko-on .side{flex:0 0 300px}
-.ko-on .side .player{flex-wrap:wrap;row-gap:8px}
-.ko-on .side .player .bar{flex:1 0 100%;order:-1}
-.ko-on .scr .lines{line-height:1.36}
-.ko-on .ln{padding:1px 6px}
+body:not(.hideKo) .kotg{background:var(--ink);color:var(--paper)}
+body:not(.hideKo) .ln .t{display:grid;grid-template-columns:1.1fr 1fr;column-gap:22px}
+body:not(.hideKo) .ln .k{display:block;color:#4b4840;font-weight:400;border-left:1px solid var(--line);padding-left:14px}
+body:not(.hideKo) .ln.ans .k{color:var(--red)}
+body:not(.hideKo) .scr{flex:1}
+body:not(.hideKo) .side{flex:0 0 300px}
+body:not(.hideKo) .side .player{flex-wrap:wrap;row-gap:8px}
+body:not(.hideKo) .side .player .prog{flex:1 0 100%;order:-1}
+body:not(.hideKo) .scr .lines{line-height:1.36}
+body:not(.hideKo) .ln{padding:1px 6px}
 .side .tb th,.side .tb td{padding:3px 4px}
-.ko-on .side p,.ko-on .side .tb{display:none}
+body:not(.hideKo) .side p,body:not(.hideKo) .side .tb{display:none}
+.kotg .b{display:none}
+body:not(.hideKo) .kotg .a{display:none}
+body:not(.hideKo) .kotg .b{display:inline}
+#ntBtn{display:none!important}
 /* 막힌다면 */
 .stk{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .stk h3{font-size:25px;margin-bottom:12px}
@@ -105,7 +109,7 @@ table.tb tr.ok td{background:#fde6df;font-weight:700}
 .key div:nth-child(10n){border-right:none}
 .key div b{display:block;font-size:17px;color:var(--sub);font-weight:400;margin-bottom:4px}
 
-#nav{position:absolute;right:30px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);z-index:5}
+#nav{position:absolute;left:56px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--sub);z-index:5}
 #nav button{font:inherit;background:none;border:none;color:var(--sub);cursor:pointer;font-size:20px;padding:0 6px}
 
 @media print{
@@ -118,7 +122,7 @@ table.tb tr.ok td{background:#fde6df;font-weight:700}
 </style>
 </head>
 <body>
-<div id="stage"><div id="nav"><button id="prev" aria-label="이전">‹</button><button id="home" style="font-size:15px">목록</button><span id="cnt"></span><button id="next" aria-label="다음">›</button></div></div>
+<div id="stage"><div id="nav"><button id="home" style="font-size:15px">목록</button><span id="cnt"></span></div></div>
 <script src="data2.js"></script>
 <script>
 const TYPE={"02":"의견","05":"할 일","06":"금액","07":"이유","08":"언급되지 않은 것","10":"도표","11":"짧은 대화 응답","12":"짧은 대화 응답","13":"긴 대화 응답","14":"긴 대화 응답"};
@@ -134,7 +138,7 @@ function head(i,q,label){
 }
 function player(i,mode){
   return `<div class="player" data-q="${i}" data-mode="${mode}">
-    <button class="play">재생</button><div class="bar"><i></i></div><span class="tm">0:00</span>
+    <button class="play">재생</button><div class="prog"><i></i></div><span class="tm">0:00</span>
     <span class="sp"><button data-r="0.8">0.8</button><button data-r="1" class="on">1.0</button><button data-r="1.2">1.2</button></span></div>`;
 }
 function tableHTML(t,q,solved){
@@ -142,9 +146,9 @@ function tableHTML(t,q,solved){
   return `<table class="tb"><caption>${t.title}</caption><tr>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr>${t.rows.map((r,k)=>`<tr class="${k===ok?'ok':''}">${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
 }
 
-const slides=[];
+const parts=[];
 // 표지
-slides.push(`<section class="slide cover">
+parts.push(`<section class="slide cover">
   <h1>영어 듣기 대화형 문제 20 (2)</h1>
   <div class="from">2026 마더텅 수능기출문제집 영어 듣기<br>03회 2025학년도 9월 모의평가, 04회 2024년 10월 학력평가, 05회 2025학년도 대학수학능력시험</div>
   <div class="list">${Q.map((q,i)=>`<a href="#q${i+1}"><span>${i+1}번</span><span>${roundName(q)} ${q.no}번</span><span>${TYPE[q.no]}</span></a>`).join('')}</div>
@@ -159,7 +163,7 @@ Q.forEach((q,i)=>{
     if(q.speaker) body+=`<div class="slot">${q.speaker}:<span>&nbsp;</span></div>`;
     body+=`<ol class="choices ${en?'en':''}">${q.choices.map((c,k)=>`<li>${N[k]} ${esc(c)}</li>`).join('')}</ol>`;
   }
-  slides.push(`<section class="slide">${head(i,q,TYPE[q.no])}${body}${player(i,'q')}</section>`);
+  parts.push(`<section class="slide">${head(i,q,TYPE[q.no])}${body}${player(i,'q')}</section>`);
 
   // 해설
   const ansTxt=q.table?`Model ${q.table.rows[q.ans-1][1]}`:esc(q.choices[q.ans-1]);
@@ -167,7 +171,7 @@ Q.forEach((q,i)=>{
     const a=t.startsWith('(');
     return `<div class="ln ${a?'ans':''}" data-k="${k}"><span class="s">${s}</span><span class="t"><span>${mk(t)}</span><span class="k">${esc(q.ko[k])}</span></span></div>`;
   }).join('');
-  slides.push(`<section class="slide">${head(i,q,'해설')}
+  parts.push(`<section class="slide">${head(i,q,'해설')}
     <div class="ex">
       <div class="scr"><div class="lines fit">${q.sfx?`<div class="sfx">${q.sfx}</div>`:''}${lines}</div></div>
       <div class="side">
@@ -175,7 +179,7 @@ Q.forEach((q,i)=>{
         <div class="anstext">${ansTxt}</div>
         ${q.table?tableHTML(q.table,q,true).replace('class="tb"','class="tb" style="font-size:14px;margin:0 0 14px;width:100%"'):''}
         <p class="fit">${esc(q.exp)}</p>
-        <button class="kotg">해석 보기</button>
+        <button class="kotg"><span class="a">해석 보기</span><span class="b">해석 숨기기</span></button>
         ${player(i,'x')}
       </div>
     </div></section>`);
@@ -185,20 +189,26 @@ Q.forEach((q,i)=>{
     const ln=Array.isArray(s.line)?s.line:[s.line,s.line];
     return `<div class="spot"><span class="n">${k+1}</span><div><q>${esc(s.where)}<button class="seg" data-q="${i}" data-a="${ln[0]}" data-b="${ln[1]}">구간 듣기</button></q><p>${esc(s.why)}</p></div></div>`;
   }).join('');
-  slides.push(`<section class="slide">${head(i,q,'막힌다면 어디서?')}
+  parts.push(`<section class="slide">${head(i,q,'막힌다면 어디서?')}
     <div class="stk fit2">${spots}<div class="fix"><h3>해결방안</h3><p>${esc(q.fix)}</p></div><div class="voc"><h3>어려운 단어</h3><div>${q.voc.map(([e,k])=>`<span><b>${esc(e)}</b><i>${esc(k)}</i></span>`).join('')}</div></div></div></section>`);
 });
 
 // 정답표
-slides.push(`<section class="slide"><div class="top"><div><b>정답</b></div><div class="src">2026 마더텅 수능기출문제집 영어 듣기</div></div>
+parts.push(`<section class="slide"><div class="top"><div><b>정답</b></div><div class="src">2026 마더텅 수능기출문제집 영어 듣기</div></div>
   <div class="key">${Q.map((q,i)=>`<a href="#q${i+1}h"><div><b>${i+1}번</b>${N[q.ans-1]}</div></a>`).join('')}</div>
 </section>`);
 
-stage.insertAdjacentHTML('beforeend',slides.join(''));
-const els=[...stage.querySelectorAll('.slide')];
+stage.insertAdjacentHTML('beforeend',parts.join(''));
+const slides=[...stage.querySelectorAll('.slide')], els=slides;
+slides.forEach((x,n)=>x.dataset.h=(n===0||n===slides.length-1)?String(n+1):'q'+(Math.floor((n-1)/3)+1)+['','h','m'][(n-1)%3]);
+const S=slides.map(()=>({raw:1}));
+document.body.classList.add('hideKo');
+function tg(c){document.body.classList.toggle(c)}
+let koWas=true;
+new MutationObserver(()=>{const k=document.body.classList.contains('hideKo');if(k!==koWas){koWas=k;fit(slides[cur])}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 
 // 크기 맞춤
-function scale(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function scale(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(${(innerWidth-1280*s)/2}px,${(innerHeight-720*s)/2}px) scale(${s})`}
 addEventListener('resize',scale);scale();
 function fit(sl){
   sl.querySelectorAll('.fit').forEach(el=>{
@@ -213,16 +223,16 @@ function fit(sl){
 // 오디오
 const audios={};
 const A=i=>audios[i]||(audios[i]=new Audio(Q[i].audio));
-let cur=null; // {i,mode,stop,player}
+let playing=null; // {i,mode,stop,player}
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-function stopAll(){Object.values(audios).forEach(a=>a.pause());document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'));cur=null;refresh()}
+function stopAll(){Object.values(audios).forEach(a=>a.pause());document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'));playing=null;refresh()}
 function endOf(i,mode){const q=Q[i],L=q.script.length;return mode==='q'&&q.script[L-1][1].startsWith('(')?q.times[L-1][0]-0.2:Infinity}
 function startPlay(i,mode,from,to,pl){
   Object.values(audios).forEach(a=>{if(a!==A(i))a.pause()});
   const a=A(i);
   if(from!=null)a.currentTime=from;
   else if(a.currentTime>=Math.min(endOf(i,mode),a.duration||1e9)-0.05)a.currentTime=0;
-  cur={i,mode,stop:to??endOf(i,mode),pl};
+  playing={i,mode,stop:to??endOf(i,mode),pl};
   const r=pl?.querySelector('.sp .on');a.playbackRate=r?+r.dataset.r:1;
   a.play();
 }
@@ -231,26 +241,26 @@ function refresh(){
     const i=+p.dataset.q,a=audios[i],mode=p.dataset.mode;
     const total=Math.min(endOf(i,mode),Q[i].times.at(-1)[1]+0.5);
     const t=a?Math.min(a.currentTime,total):0;
-    p.querySelector('.bar i').style.width=(t/total*100)+'%';
+    p.querySelector('.prog i').style.width=(t/total*100)+'%';
     p.querySelector('.tm').textContent=`${fmt(t)} / ${fmt(total)}`;
-    p.querySelector('.play').textContent=(a&&!a.paused&&cur&&cur.pl===p)?'일시정지':'재생';
+    p.querySelector('.play').textContent=(a&&!a.paused&&playing&&playing.pl===p)?'일시정지':'재생';
   });
   document.querySelectorAll('.slide.on .ln').forEach(l=>l.classList.remove('now'));
-  if(cur){const a=A(cur.i),t=a.currentTime;
-    const k=Q[cur.i].times.findIndex(([s,e])=>t>=s-0.05&&t<e+0.3);
+  if(playing){const a=A(playing.i),t=a.currentTime;
+    const k=Q[playing.i].times.findIndex(([s,e])=>t>=s-0.05&&t<e+0.3);
     if(k>=0&&!a.paused){const el=document.querySelector(`.slide.on .ln[data-k="${k}"]`);el&&el.classList.add('now')}}
 }
 setInterval(()=>{
-  if(cur){const a=A(cur.i);if(!a.paused&&a.currentTime>=cur.stop){a.pause();document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'))}}
+  if(playing){const a=A(playing.i);if(!a.paused&&a.currentTime>=playing.stop){a.pause();document.querySelectorAll('.seg.on').forEach(b=>b.classList.remove('on'))}}
   refresh();
 },100);
 
 stage.addEventListener('click',e=>{
-  if(e.target.closest('.kotg')){const on=document.body.classList.toggle('ko-on');document.querySelectorAll('.kotg').forEach(b=>b.textContent=on?'해석 숨기기':'해석 보기');fit(els[idx]);return}
+  if(e.target.closest('.kotg')){tg('hideKo');return}
   const b=e.target.closest('button');const p=e.target.closest('.player');
   if(b&&b.classList.contains('play')){
     const i=+p.dataset.q,a=A(i);
-    if(!a.paused&&cur&&cur.pl===p){a.pause()}else startPlay(i,p.dataset.mode,null,null,p);
+    if(!a.paused&&playing&&playing.pl===p){a.pause()}else startPlay(i,p.dataset.mode,null,null,p);
     return;
   }
   if(b&&b.dataset.r){p.querySelectorAll('.sp button').forEach(x=>x.classList.toggle('on',x===b));const a=audios[+p.dataset.q];if(a)a.playbackRate=+b.dataset.r;return}
@@ -259,8 +269,8 @@ stage.addEventListener('click',e=>{
     if(b.classList.contains('on')){stopAll();return}
     stopAll();b.classList.add('on');startPlay(i,'x',Math.max(0,t[+b.dataset.a][0]-0.1),t[+b.dataset.b][1]+0.15,null);return;
   }
-  if(e.target.closest('.bar')){
-    const bar=e.target.closest('.bar'),i=+p.dataset.q,mode=p.dataset.mode;
+  if(e.target.closest('.prog')){
+    const bar=e.target.closest('.prog'),i=+p.dataset.q,mode=p.dataset.mode;
     const total=Math.min(endOf(i,mode),Q[i].times.at(-1)[1]+0.5);
     const r=(e.clientX-bar.getBoundingClientRect().left)/bar.getBoundingClientRect().width;
     startPlay(i,mode,r*total,null,p);return;
@@ -272,31 +282,28 @@ stage.addEventListener('click',e=>{
 // 넘기기
 function fromHash(h){
   h=decodeURIComponent(h.replace('#',''));
-  const m=h.match(/^q(\d+)([hm]?)$/);
-  const n=m?1+(+m[1]-1)*3+({'':0,h:1,m:2})[m[2]]:parseInt(h)-1;
-  return Math.min(Math.max(0,n||0),els.length-1);
+  const i=slides.findIndex(x=>x.dataset.h===h);
+  return i>=0?i:Math.min(Math.max(0,(parseInt(h)-1)||0),slides.length-1);
 }
-function toHash(n){if(n===0||n===els.length-1)return '#'+(n+1);const k=Math.floor((n-1)/3)+1;return '#q'+k+['','h','m'][(n-1)%3]}
-let idx=fromHash(location.hash);
+let cur=fromHash(location.hash);
 function go(n){
-  if(n<0||n>=els.length)return;
-  stopAll();els[idx].classList.remove('on');idx=n;els[idx].classList.add('on');
-  fit(els[idx]);
-  document.getElementById('cnt').textContent=`${idx+1} / ${els.length}`;
-  history.replaceState(null,'',toHash(idx));refresh();
+  if(n<0||n>=slides.length)return;
+  stopAll();document.querySelectorAll('.slide.on').forEach(x=>x.classList.remove('on'));cur=n;slides[cur].classList.add('on');
+  fit(slides[cur]);
+  document.getElementById('cnt').textContent=`${cur+1} / ${slides.length}`;
+  if(slides[cur].dataset.h)history.replaceState(null,'','#'+slides[cur].dataset.h);refresh();
 }
 addEventListener('hashchange',()=>go(fromHash(location.hash)));
 document.getElementById('home').onclick=()=>go(0);
-document.getElementById('prev').onclick=()=>go(idx-1);
-document.getElementById('next').onclick=()=>go(idx+1);
 addEventListener('keydown',e=>{
-  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(idx+1)}
-  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(idx-1)}
-  if(e.key==='Home')go(0);if(e.key==='End')go(els.length-1);
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1);
 });
-document.fonts.ready.then(()=>{els[idx].classList.add('on');go(idx)});
-els[idx].classList.add('on');
-window.slideDeck={els,go};
+document.fonts.ready.then(()=>{els[cur].classList.add('on');go(cur)});
+els[cur].classList.add('on');
 </script>
+<div id="ui"></div>
+<script src="https://s2ionn.github.io/class-tools/board.js"></script>
 </body>
 </html>
